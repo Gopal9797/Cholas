@@ -5,10 +5,14 @@ import App from './App'
 import { LocaleProvider } from './i18n/Locale'
 import './index.css'
 
+const basename = window.location.pathname.startsWith('/Cholas')
+  ? '/Cholas'
+  : '/'
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LocaleProvider>
-      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
+      <BrowserRouter basename={basename}>
         <App />
       </BrowserRouter>
     </LocaleProvider>
